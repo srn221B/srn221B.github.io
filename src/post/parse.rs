@@ -28,11 +28,12 @@ impl Post {
         let meta: FrontMatter = serde_yaml_ng::from_str(yaml).context("frontmatter が不正です")?;
         validate(slug, &meta)?;
 
-        let Rendered { html, toc } = render_markdown(body);
+        let Rendered { html, toc, text } = render_markdown(body);
         Ok(Self {
             slug: slug.to_string(),
             meta,
             body_html: html,
+            body_text: text,
             toc,
         })
     }

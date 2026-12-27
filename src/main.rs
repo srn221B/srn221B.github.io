@@ -13,6 +13,7 @@ use leptos_post::{
     },
     post::{self, Post},
     profile::LATEST_POSTS,
+    search,
     site::BASE_PATH,
     util::today_iso,
 };
@@ -98,6 +99,10 @@ fn main() -> Result<()> {
         out_root.join("404.html"),
         render(|| view! { <NotFoundPage /> }),
     )?;
+
+    let data_dir = out_root.join("data");
+    fs::create_dir_all(&data_dir)?;
+    fs::write(data_dir.join("posts.json"), search::index_json(&posts)?)?;
 
     for (tag, tagged) in &tag_map {
         let groups = post::group_by_year(tagged);

@@ -39,6 +39,7 @@ pub struct Post {
     pub slug: String,
     pub meta: FrontMatter,
     pub body_html: String,
+    pub body_text: String,
     pub toc: Vec<TocEntry>,
 }
 

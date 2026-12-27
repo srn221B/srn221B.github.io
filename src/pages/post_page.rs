@@ -14,6 +14,7 @@ pub fn PostPage(post: Post) -> impl IntoView {
         meta,
         body_html,
         toc,
+        ..
     } = post;
     let path = post_href(&slug);
     let url = absolute_url(&path);

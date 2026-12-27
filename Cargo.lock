@@ -878,7 +878,9 @@ dependencies = [
  "comrak",
  "leptos",
  "serde",
+ "serde_json",
  "serde_yaml_ng",
+ "unicode-normalization",
 ]
 
 [[package]]

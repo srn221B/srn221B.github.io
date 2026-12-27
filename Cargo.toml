@@ -11,4 +11,7 @@ leptos = { version = "0.8", features = ["ssr"] }
 comrak = { version = "1", default-features = false, features = ["syntect-fancy"] }
 serde = { version = "1", features = ["derive"] }
 serde_yaml_ng = "0.10"
+# 検索インデックス (posts.json) の書き出しと、全角英数などの表記ゆれを NFKC でそろえる
+serde_json = "1"
+unicode-normalization = "0.1"
 anyhow = "1"
