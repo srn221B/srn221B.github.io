@@ -1,5 +1,5 @@
 ---
-title: "記事検索の機能の追加"
+title: "記事検索の機能を追加"
 publishedAt: 2026-12-29
 description: ""
 slug: "content18"
