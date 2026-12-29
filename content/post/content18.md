@@ -172,7 +172,7 @@ scores AS (
   const query = input.value.normalize("NFKC").trim();
 ```
 
-##　最後に
+## 最後に
 
 ライトモードに対応したり、mermaidの図をレンダリングできるようにしたりということも、同時に行ってみました。
 
