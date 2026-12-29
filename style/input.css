@@ -3,6 +3,8 @@
 
 /* Rust のコンポーネントに書いたクラス名を拾う */
 @source "../src";
+/* 検索ページの JS が組み立てる要素のクラス名 */
+@source "../public/js";
 
 /* 記事本文 (Markdown 由来の HTML) の装飾 */
 @plugin "@tailwindcss/typography";

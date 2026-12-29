@@ -39,3 +39,10 @@ fn toc_ids_match_rendered_html_with_duplicates() {
 fn toc_is_empty_without_headings() {
     assert!(render_markdown("just text").toc.is_empty());
 }
+
+#[test]
+fn plain_text_separates_blocks_and_keeps_code() {
+    let rendered =
+        render_markdown("# 見出し\n\n本文の`code`です\n次の行\n\n```rust\nfn main() {}\n```\n");
+    assert_eq!(rendered.text, "見出し\n本文のcodeです 次の行\nfn main() {}");
+}

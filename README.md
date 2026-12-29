@@ -13,3 +13,4 @@ Leptos (Rust) でビルド時に静的 HTML を生成する個人サイトです
 ```sh
 make build            # ホーム・一覧・全記事・タグページを dist/ に出力
 make serve            # dist を http://localhost:8000 で配信
+```
