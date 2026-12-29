@@ -6,6 +6,7 @@ pub const OG_IMAGE: &str = "https://user-images.githubusercontent.com/60976262/1
 pub const OG_IMAGE_ALT: &str = "rabibibibibibit";
 pub const TWITTER_CREATOR: &str = "@srn467o";
 pub const STYLE_HREF: &str = "/style.css";
+pub const THEME_SCRIPT_SRC: &str = "/js/theme.js";
 
 pub fn index_href() -> String {
     format!("{BASE_PATH}/")

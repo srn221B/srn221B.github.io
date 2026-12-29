@@ -7,7 +7,7 @@ pub fn NotFoundPage() -> impl IntoView {
     view! {
         <Layout title="Not Found" description="" path="/404.html" og_type="website">
             <main class="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 py-24 text-center">
-                <p class="text-7xl font-bold text-sky-400 md:text-9xl">"404"</p>
+                <p class="text-7xl font-bold text-sky-600 md:text-9xl dark:text-sky-400">"404"</p>
                 <h1 class="text-xl font-bold">"Not Found"</h1>
                 <p class="opacity-70">"お探しのページは見つかりませんでした。"</p>
                 <div class="flex gap-3">

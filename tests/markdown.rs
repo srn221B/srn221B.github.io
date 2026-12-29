@@ -46,3 +46,23 @@ fn plain_text_separates_blocks_and_keeps_code() {
         render_markdown("# 見出し\n\n本文の`code`です\n次の行\n\n```rust\nfn main() {}\n```\n");
     assert_eq!(rendered.text, "見出し\n本文のcodeです 次の行\nfn main() {}");
 }
+
+#[test]
+fn mermaid_block_becomes_pre_for_client_rendering() {
+    let rendered = render_markdown("```mermaid\nflowchart TB\n  a[\"x<br/>y\"] --> b\n```\n");
+    assert!(
+        rendered.html.contains(
+            "<pre class=\"mermaid not-prose my-6 flex justify-center overflow-x-auto\">flowchart TB\n  a[\"x&lt;br/&gt;y\"] --&gt; b\n</pre>"
+        ),
+        "{}",
+        rendered.html
+    );
+    assert!(rendered.text.contains("flowchart TB"));
+}
+
+#[test]
+fn other_code_blocks_are_still_highlighted() {
+    let rendered = render_markdown("```rust\nfn main() {}\n```\n");
+    assert!(!rendered.html.contains("class=\"mermaid"));
+    assert!(rendered.html.contains("<pre"));
+}

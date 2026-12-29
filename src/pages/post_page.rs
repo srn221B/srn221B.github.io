@@ -23,6 +23,9 @@ pub fn PostPage(post: Post) -> impl IntoView {
         urlencode(&format!("{} @srn467o", meta.title)),
         urlencode(&url),
     );
+    let mermaid_script = body_html
+        .contains("<pre class=\"mermaid")
+        .then(|| view! { <script type="module" src="/js/mermaid.js"></script> });
     let edit_href = format!("https://github.com/srn221B/blog/blob/master/post/{slug}.md");
 
     view! {
@@ -69,7 +72,8 @@ pub fn PostPage(post: Post) -> impl IntoView {
                         }
                     })}
 
-                <article class="prose prose-invert max-w-none" inner_html=body_html></article>
+                <article class="prose max-w-none dark:prose-invert" inner_html=body_html></article>
+                {mermaid_script}
 
                 <div class="divider"></div>
 
