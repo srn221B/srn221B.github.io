@@ -9,7 +9,7 @@ function highlight(text, terms) {
     .replace(/\s+/g, " ")
     .split(pattern)
     .map((part, i) =>
-      i % 2 === 1 ? `<mark class="bg-warning text-warning-content">${escapeHtml(part)}</mark>` : escapeHtml(part),
+      i % 2 === 1 ? `<mark class="rounded-sm bg-secondary/30 text-base-content">${escapeHtml(part)}</mark>` : escapeHtml(part),
     )
     .join("");
 }
@@ -22,15 +22,15 @@ function renderCard(post, terms) {
     )
     .join("");
   const description = post.description ? `<p class="text-sm">${highlight(post.description, terms)}</p>` : "";
-  return `<li class="card min-w-0 border border-sky-400 transition wrap-anywhere">
+  return `<li class="card relative min-w-0 border border-sky-400/60 transition wrap-anywhere hover:border-sky-400 hover:bg-base-200">
   <div class="card-body gap-2 p-4">
     <h3 class="card-title text-base">
-      <a href="/post/${encodeURIComponent(post.slug)}/" class="link link-hover">${highlight(post.title, terms)}</a>
+      <a href="/post/${encodeURIComponent(post.slug)}/" class="link link-hover after:absolute after:inset-0">${highlight(post.title, terms)}</a>
     </h3>
     <p class="text-xs opacity-70">${escapeHtml(post.published_at)}</p>
     ${description}
     <p class="text-xs opacity-70">${highlight(post.snippet, terms)}</p>
-    ${tags ? `<div class="flex flex-wrap gap-2">${tags}</div>` : ""}
+    ${tags ? `<div class="relative z-10 flex flex-wrap gap-2">${tags}</div>` : ""}
   </div>
 </li>`;
 }

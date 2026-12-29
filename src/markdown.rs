@@ -2,7 +2,7 @@ use std::sync::LazyLock;
 
 use comrak::{
     Anchorizer, Arena, Options, format_html_with_plugins,
-    nodes::{AstNode, NodeValue},
+    nodes::{AstNode, NodeHtmlBlock, NodeValue},
     options::Plugins,
     parse_document,
     plugins::syntect::SyntectAdapter,
@@ -30,11 +30,41 @@ pub fn render_markdown(md: &str) -> Rendered {
     let arena = Arena::new();
     let root = parse_document(&arena, md, &options);
 
+    // mermaid の置き換えで CodeBlock が消える前に平文を取り、図のラベルも検索対象に残す
+    let text = plain_text(root);
+    let toc = toc(root);
+    replace_mermaid(root);
     Rendered {
         html: to_html(root, &options),
-        toc: toc(root),
-        text: plain_text(root),
+        toc,
+        text,
     }
+}
+
+/// ```mermaid のブロックを、public/js/mermaid.js が図に描く `<pre class="mermaid">` に置き換える
+fn replace_mermaid<'a>(root: &'a AstNode<'a>) {
+    for node in root.descendants() {
+        let mut data = node.data.borrow_mut();
+        let NodeValue::CodeBlock(block) = &data.value else {
+            continue;
+        };
+        if block.info.split_whitespace().next() != Some("mermaid") {
+            continue;
+        }
+        let literal = format!(
+            "<pre class=\"mermaid not-prose my-6 flex justify-center overflow-x-auto\">{}</pre>\n",
+            escape_html(&block.literal)
+        );
+        let mut html = NodeHtmlBlock::default();
+        html.literal = literal;
+        data.value = NodeValue::HtmlBlock(html);
+    }
+}
+
+fn escape_html(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
 }
 
 fn options() -> Options<'static> {

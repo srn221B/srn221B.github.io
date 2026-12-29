@@ -11,5 +11,17 @@
 
 /* daisyUI (scripts/build.sh が style/ に daisyui.mjs をダウンロードする) */
 @plugin "./daisyui.mjs" {
-  themes: dark --default;
+  themes: light, dark --default;
+}
+
+/* dark: を OS 設定ではなく <html data-theme> に連動させる */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* light テーマの面をクリーム寄りにする（それ以外は daisyUI の light のまま） */
+@plugin "./daisyui-theme.mjs" {
+  name: "light";
+  --color-base-100: oklch(98% 0.018 85);
+  --color-base-200: oklch(95.5% 0.026 85);
+  --color-base-300: oklch(91.5% 0.032 85);
+  --color-base-content: oklch(28% 0.02 60);
 }

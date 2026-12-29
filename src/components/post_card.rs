@@ -53,14 +53,18 @@ pub fn PostCard(post: Summary) -> impl IntoView {
     let href = post_href(&slug);
 
     view! {
-        <div class="card border border-sky-400 transition">
+        <div class="card relative border border-sky-400/60 transition hover:border-sky-400 hover:bg-base-200">
             <div class="card-body gap-2 p-4">
                 <h3 class="card-title text-base">
-                    <a href=href class="link link-hover">{title}</a>
+                    <a href=href class="link link-hover after:absolute after:inset-0">
+                        {title}
+                    </a>
                 </h3>
                 <p class="text-xs opacity-70">{published_at}</p>
                 {(!description.is_empty()).then(|| view! { <p class="text-sm">{description.clone()}</p> })}
-                <TagList tags=tags />
+                <div class="relative z-10">
+                    <TagList tags=tags />
+                </div>
             </div>
         </div>
     }

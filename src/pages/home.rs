@@ -59,7 +59,7 @@ pub fn HomePage(latest: Vec<Summary>, tags: Vec<(String, usize)>) -> impl IntoVi
                                             rel="noopener"
                                             aria-label=social.label
                                             title=social.label
-                                            class="btn btn-square btn-ghost border border-sky-400"
+                                            class="btn btn-square btn-ghost border border-sky-400/60 hover:border-sky-400 hover:bg-base-200"
                                         >
                                             <SvgIcon icon=social.icon />
                                         </a>
@@ -100,13 +100,13 @@ pub fn HomePage(latest: Vec<Summary>, tags: Vec<(String, usize)>) -> impl IntoVi
                                             href=hobby.link
                                             target="_blank"
                                             rel="noopener"
-                                            class="group flex items-center justify-between gap-4 rounded-box border border-sky-400/60 bg-base-200 px-4 py-3 transition hover:border-sky-400 hover:bg-base-300"
+                                            class="group flex items-center justify-between gap-4 rounded-box border border-sky-400/60 px-4 py-3 transition hover:border-sky-400 hover:bg-base-200"
                                         >
                                             <span class="flex flex-col">
                                                 <span class="font-semibold">{hobby.title}</span>
                                                 <span class="text-xs opacity-70">{hobby.description}</span>
                                             </span>
-                                            <span class="text-sky-400 transition group-hover:translate-x-1">"↗"</span>
+                                            <span class="text-sky-600 transition dark:text-sky-400 group-hover:translate-x-1">"↗"</span>
                                         </a>
                                     </li>
                                 }
