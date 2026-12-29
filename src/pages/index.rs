@@ -26,7 +26,7 @@ pub fn PostListPage(
                         placeholder="キーワード（スペース区切りで AND）"
                         autocomplete="off"
                     />
-                    <p id="search-status" class="text-sm">"⊂( o・ᴗ・)⊃ ..."</p>
+                    <p id="search-status" class="text-sm">"⊂( o -ᴗ- )⊃ ..."</p>
                 </div>
                 <ul id="search-results" class="grid grid-cols-1 gap-4 sm:grid-cols-2" hidden></ul>
                 <div id="post-list" class="flex flex-col gap-10">

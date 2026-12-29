@@ -22,6 +22,7 @@ export const CREATE_TABLES = [
 export const SEARCH_SQL = `
 WITH
 params AS (SELECT 1.2 AS k1, 0.75 AS b),
+
 query_terms AS (
   SELECT DISTINCT term
   FROM (SELECT unnest(string_split_regex(lower(trim($1)), '\\s+')) AS term)
@@ -31,42 +32,54 @@ query_grams AS (
   SELECT DISTINCT substr(term, i, 2) AS gram
   FROM (SELECT term, unnest(range(1, length(term))) AS i FROM query_terms)
 ),
-matched AS (
+
+-- bigram は語順を見ないので、AND の絞り込みは本文への部分一致で行い、grams は順位づけにだけ使う
+matching_posts AS (
   SELECT d.slug
-  FROM docs d, query_terms t
+  FROM docs d CROSS JOIN query_terms t
   GROUP BY d.slug
   HAVING bool_and(contains(d.text, t.term))
 ),
+
 corpus AS (SELECT count(*) AS n, avg(length(text)) AS avg_len FROM docs),
-gram_df AS (
-  SELECT gram, count(*) AS df
-  FROM grams
-  WHERE gram IN (SELECT gram FROM query_grams)
-  GROUP BY gram
+gram_idf AS (
+  SELECT gram, ln(1 + (n - df + 0.5) / (df + 0.5)) AS idf
+  FROM (
+    SELECT gram, count(*) AS df
+    FROM grams
+    WHERE gram IN (SELECT gram FROM query_grams)
+    GROUP BY gram
+  )
+  CROSS JOIN corpus
 ),
-bm25 AS (
+gram_scores AS (
   SELECT g.slug,
-    sum(
-      ln(1 + (c.n - f.df + 0.5) / (f.df + 0.5))
-      * g.tf * (p.k1 + 1)
-      / (g.tf + p.k1 * (1 - p.b + p.b * length(d.text) / c.avg_len))
-    ) AS score
+    i.idf * (g.tf * (p.k1 + 1)) / (g.tf + p.k1 * (1 - p.b + p.b * length(d.text) / c.avg_len)) AS score
   FROM grams g
-  JOIN gram_df f USING (gram)
-  JOIN docs d USING (slug), corpus c, params p
-  GROUP BY g.slug
+  JOIN gram_idf i USING (gram)
+  JOIN docs d USING (slug)
+  CROSS JOIN corpus c
+  CROSS JOIN params p
 ),
-snippet_term AS (SELECT term FROM query_terms ORDER BY length(term) DESC LIMIT 1)
+scores AS (
+  SELECT slug, sum(score) AS score
+  FROM gram_scores
+  GROUP BY slug
+),
+
+longest_term AS (SELECT term FROM query_terms ORDER BY length(term) DESC LIMIT 1)
+
 SELECT
   p.slug,
   p.title,
   p.description,
   p.published_at::VARCHAR AS published_at,
   p.tags,
-  round(coalesce(b.score, 0), 2) AS score,
-  substr(p.body, greatest(instr(lower(p.body), s.term) - 40, 1), 140) AS snippet
-FROM matched m
+  round(coalesce(s.score, 0), 2) AS score,
+  substr(p.body, greatest(instr(lower(p.body), t.term) - 40, 1), 140) AS snippet
+FROM matching_posts m
 JOIN posts p USING (slug)
-LEFT JOIN bm25 b USING (slug), snippet_term s
+LEFT JOIN scores s USING (slug)
+CROSS JOIN longest_term t
 ORDER BY score DESC, p.published_at DESC
 `;
